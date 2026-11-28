@@ -55,8 +55,9 @@ function sendMessage(){
  if(!text)return;
  addMessage(text,'user');
  input.value='';
- addMessage("I received your message. My real AI connection is the next development step.",'bot');
-}
+ const reply = "Hello! I am JAFRI. I can hear you.";
+addMessage(reply,'bot');
+speak(reply); 
 input.addEventListener('keydown',e=>{
  if(e.key==='Enter')sendMessage();
 });
@@ -77,6 +78,18 @@ function listen(){
  recognition.onend=()=>{};
  recognition.start();
 }
+ function speak(text) {
+  if (!window.speechSynthesis) {
+    document.getElementById('status').textContent =
+      'Speech is not supported in this browser.';
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const voice = new SpeechSynthesisUtterance(text);
+  voice.lang = 'en-US';
+  voice.rate = 0.95;
+  window.speechSynthesis.speak(voice);
+ }
 </script>
 </body>
 </html>
